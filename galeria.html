@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="with-top-menu" style="background-image:url('media/fondo2.png');">
+
+  <nav class="menu menu-top">
+	<a href="index.html">Inicio</a>
+    <a href="escuchar.html">Escuchar el EP</a>
+    <a href="concepto.html">Conocer el concepto</a>
+    <a href="integrantes.html">Integrantes</a>
+    <a href="galeria.html" class="active">Galería</a>
+  </nav>
+
+  <div class="container">
+    <h1>Galería</h1>
+    <div class="grid galeria">
+      <a href="#g1"><img src="media/gale1.png" alt=""></a>
+      <a href="#g2"><img src="media/gale2.png" alt=""></a>
+      <a href="#g3"><img src="media/gale3.png" alt=""></a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="g1" class="lightbox">
+    <a href="#g3" class="nav prev">&#10094;</a>
+    <img src="media/gale1.png">
+    <a href="media/gale1.png" download class="download">Descargar</a>
+    <a href="#g2" class="nav next">&#10095;</a>
+    <a href="#" class="close">&times;</a>
+  </div>
+
+  <div id="g2" class="lightbox">
+    <a href="#g1" class="nav prev">&#10094;</a>
+    <img src="media/gale2.png">
+    <a href="media/gale2.png" download class="download">Descargar</a>
+    <a href="#g3" class="nav next">&#10095;</a>
+    <a href="#" class="close">&times;</a>
+  </div>
+
+  <div id="g3" class="lightbox">
+    <a href="#g2" class="nav prev">&#10094;</a>
+    <img src="media/gale3.png">
+    <a href="media/gale3.png" download class="download">Descargar</a>
+    <a href="#g1" class="nav next">&#10095;</a>
+    <a href="#" class="close">&times;</a>
+  </div>
+
+</body>
+</html>

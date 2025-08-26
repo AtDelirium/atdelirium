@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Escuchar el EP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="with-top-menu" style="background-image:url('media/fondo2.png');">
+
+  <!-- Menú de navegación -->
+  <nav class="menu menu-top">
+    <a href="index.html">Inicio</a>
+    <a href="escuchar.html" class="active">Escuchar el EP</a>
+    <a href="concepto.html">Conocer el concepto</a>
+    <a href="integrantes.html">Integrantes</a>
+    <a href="galeria.html">Galería</a>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container">
+    <h1>Escucha las maquetas</h1>
+    <div class="video-container">
+      <a href="#v1" data-video="https://www.youtube.com/embed/x90mw4JnY5o">
+        <img src="media/thumb1.jpg" alt="Requiem 1">
+      </a>
+      <a href="#v2" data-video="https://www.youtube.com/embed/yY6VHiT1sjs">
+        <img src="media/thumb2.jpg" alt="Requiem 2">
+      </a>
+      <a href="#v3" data-video="https://www.youtube.com/embed/VbQ7I5nJQnQ">
+        <img src="media/thumb3.jpg" alt="Requiem 3">
+      </a>
+      <a href="#v4" data-video="https://www.youtube.com/embed/38ywCehRQuk">
+        <img src="media/thumb4.jpg" alt="Requiem 4">
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <iframe id="video-frame" width="1200" height="675" frameborder="0" allowfullscreen></iframe>
+    <a href="#" class="nav prev">&#10094;</a>
+    <a href="#" class="nav next">&#10095;</a>
+  </div>
+
+  <!-- Script JS -->
+  <script>
+    const thumbs = document.querySelectorAll('.video-container a');
+    const lightbox = document.getElementById('lightbox');
+    const iframe = document.getElementById('video-frame');
+
+    let currentIndex = 0;
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', e => {
+        e.preventDefault();
+        currentIndex = index;
+        const videoUrl = thumb.getAttribute('data-video');
+        iframe.src = videoUrl;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    // Cerrar lightbox
+    document.querySelector('.lightbox .close').addEventListener('click', () => {
+      iframe.src = '';
+      lightbox.style.display = 'none';
+    });
+
+    // Navegación
+    document.querySelector('.lightbox .prev').addEventListener('click', e => {
+      e.preventDefault();
+      currentIndex = (currentIndex - 1 + thumbs.length) % thumbs.length;
+      iframe.src = thumbs[currentIndex].getAttribute('data-video');
+    });
+
+    document.querySelector('.lightbox .next').addEventListener('click', e => {
+      e.preventDefault();
+      currentIndex = (currentIndex + 1) % thumbs.length;
+      iframe.src = thumbs[currentIndex].getAttribute('data-video');
+    });
+  </script>
+
+</body>
+</html>
